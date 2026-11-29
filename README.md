@@ -2,7 +2,7 @@
 
 A standalone touchscreen indoor air quality monitor built on the **Waveshare RP2350-Touch-LCD-4.3B** and the **Sensirion SEN69C** multi-parameter environmental sensor node.
 
-![Just Another Air Monitor running](images/final-product.jpg)
+![Just Another Air Monitor — Front View](images/Front01.JPG)
 
 ---
 
@@ -16,7 +16,7 @@ A standalone touchscreen indoor air quality monitor built on the **Waveshare RP2
   - **HCHO:** Formaldehyde concentration (ppb)
   - **Temperature (°C)** & **Relative Humidity (%)**
 - **800×480 Capacitive Touch Dashboard (LVGL 8.4.0):**
-  - Custom anti-aliased 4bpp vector digit renderer (`70 px`) for high-contrast readability
+  - Custom anti-aliased 4bpp vector digit renderer (`70 px` line height) for high-contrast readability
   - Color-coded air quality thresholds (dark green → light green → yellow → orange → red)
   - Touch backlight dimmer (`-` / `+`, `4%` to `100%` in `2%` steps)
 - **Built-in CO₂ Maintenance Controls:**
@@ -30,31 +30,51 @@ A standalone touchscreen indoor air quality monitor built on the **Waveshare RP2
 
 ---
 
+## Gallery
+
+| Front View 1 | Front View 2 |
+| :---: | :---: |
+| ![Front View 1](images/Front01.JPG) | ![Front View 2](images/Front02.JPG) |
+
+| Front View 3 | Front View 4 |
+| :---: | :---: |
+| ![Front View 3](images/Front03.JPG) | ![Front View 4](images/Front04.JPG) |
+
+### Reference Instruments
+
+![Reference Instruments](images/Instruments.JPG)
+
+---
+
 ## Hardware Requirements
 
-![Waveshare RP2350-Touch-LCD-4.3B and Sensirion SEN69C parts](images/hardware-parts.jpg)
+![Needed Hardware Parts](images/NeededParts.JPG)
 
 | Component | Notes |
 | :--- | :--- |
 | **Waveshare RP2350-Touch-LCD-4.3B** | RP2350B, 16 MB Flash, PSRAM, 800×480 ST7262 RGB LCD, GT911 touch, PCF85063 RTC |
-| **Sensirion SEN69C (`SEN69C-SIN-T`)** | All-in-one PM, CO₂, VOC, NOx, HCHO, RH/T module (`3.15–3.6 V`, I²C address `0x6B`) |
+| **Sensirion SEN69C (`SEN69C-SIN-T`)** | All-in-one PM, CO₂, VOC, NOx, HCHO, RH/T module (`3.15–3.45 V`, I²C address `0x6B`) |
 | **4-wire I²C Cable / Jumper Wires** | Connects SEN69C to the board's `I2C1` header |
 | **USB-C Data Cable** | Power, `.uf2` flashing, and USB CDC serial monitor |
 
 ---
 
-## Wiring (`SEN69C` → `RP2350-Touch-LCD-4.3B`)
+## Wiring & Assembly (`SEN69C` → `RP2350-Touch-LCD-4.3B`)
 
-The SEN69C shares **`I2C1`** (`100 kHz`) with the onboard GT911 capacitive touch controller and PCF85063 RTC:
+The SEN69C shares **`I2C1`** (`100 kHz`) with the onboard GT911 capacitive touch controller (`0x5D`) and PCF85063 RTC (`0x51`):
 
 | SEN69C Signal | RP2350-Touch-LCD-4.3B | Notes |
 | :--- | :--- | :--- |
-| **VDD** | `3.3V` | Operating range: `3.15 V – 3.6 V` DC |
+| **VDD** | `3.3V` | Operating range: `3.15 V – 3.45 V` DC |
 | **GND** | `GND` | Common ground |
 | **SDA** | `GPIO 6` | `I2C1 SDA` |
 | **SCL** | `GPIO 7` | `I2C1 SCL` |
 
 > **Warning:** Power the SEN69C from **`3.3 V`**, not `5 V`.
+
+| Back Cabling | Assembled Rear View |
+| :---: | :---: |
+| ![Back Cabling](images/BackCabling.JPG) | ![Back Ready](images/BackReady.JPG) |
 
 ---
 
@@ -107,7 +127,7 @@ The compiled firmware (`build/ja-airmonitor.uf2` and `build/ja-airmonitor.elf`) 
   4. Tap **Yes** to execute FRC and restart continuous measurement.
 - **CO2 Data Reset:**
   - Available after **`25 s`** of continuous runtime.
-  - Tap **CO2 Data Reset** and confirm **Yes** to erase the CO₂ sensor's stored EEPROM/ASC calibration history and re-enable Automatic Self-Calibration (ASC). Afterwards, run the monitor in clean air for >3 minutes before performing a manual FRC if desired.
+  - Tap **CO2 Data Reset** and confirm **Yes** to erase the CO₂ sensor's stored EEPROM/ASC calibration history and re-enable Automatic Self-Calibration (ASC). Afterwards, run the monitor in clean air for `> 3 min` before performing a manual FRC if desired.
 
 ### Display Color Thresholds
 
@@ -141,7 +161,7 @@ screen /dev/ttyACM0 115200
 ├── lv_port_disp.[ch]          # LVGL display driver (ST7262 PIO RGB + PSRAM framebuffer)
 ├── lv_port_indev.[ch]         # LVGL touch driver (GT911)
 ├── pico_sdk_import.cmake      # Pico SDK CMake import helper
-├── images/                    # Photos of the finished monitor and hardware parts
+├── images/                    # Photos of the hardware parts, wiring, and finished monitor
 ├── sen69/                     # Sensirion SEN69C driver & RP2350 I2C1 HAL
 ├── ws/                        # Waveshare RP2350-Touch-LCD-4.3B board, BSP, LVGL, PSRAM
 ├── .vscode/                   # Preconfigured VS Code Pico extension settings & tasks
