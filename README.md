@@ -1,4 +1,4 @@
-# Just Another Air Monitor (`ja-airmonitor`)
+# Just Another Air Monitor
 
 A standalone touchscreen indoor air quality monitor built on the **Waveshare RP2350-Touch-LCD-4.3B** and the **Sensirion SEN69C** multi-parameter environmental sensor node.
 
@@ -14,7 +14,7 @@ A standalone touchscreen indoor air quality monitor built on the **Waveshare RP2
   - **VOC:** Volatile Organic Compounds index
   - **NOx:** Nitrogen Oxides index
   - **HCHO:** Formaldehyde concentration (ppb)
-  - **Temperature (°C)** & **Relative Humidity (%)**
+  - **Temperature** (°C) & **Relative Humidity** (%)
 - **800×480 Capacitive Touch Dashboard (LVGL 8.4.0):**
   - Custom anti-aliased 4bpp vector digit renderer (`70 px` line height) for high-contrast readability
   - Color-coded air quality thresholds (dark green → light green → yellow → orange → red)
@@ -54,21 +54,25 @@ A standalone touchscreen indoor air quality monitor built on the **Waveshare RP2
 | :--- | :--- |
 | **Waveshare RP2350-Touch-LCD-4.3B** | RP2350B, 16 MB Flash, PSRAM, 800×480 ST7262 RGB LCD, GT911 touch, PCF85063 RTC |
 | **Sensirion SEN69C (`SEN69C-SIN-T`)** | All-in-one PM, CO₂, VOC, NOx, HCHO, RH/T module (`3.15–3.45 V`, I²C address `0x6B`) |
-| **4-wire I²C Cable / Jumper Wires** | Connects SEN69C to the board's `I2C1` header |
+| **6-pin JST GH (1.25 mm) Cable (`≥ AWG 26`, `≤ 50 cm`, 4 wires used)** | `JST GHR-06V-S` / `ACES 51452-006H0H0-001` plug on the SEN69C (`ACES 51468-0064N-001` socket, pins 1–4 wired; pins 5–6 `NC`) to bare/ferruled leads on the RP2350-Touch-LCD-4.3B `I2C` screw terminal |
 | **USB-C Data Cable** | Power, `.uf2` flashing, and USB CDC serial monitor |
 
 ---
 
 ## Wiring & Assembly (`SEN69C` → `RP2350-Touch-LCD-4.3B`)
 
-The SEN69C shares **`I2C1`** (`100 kHz`) with the onboard GT911 capacitive touch controller (`0x5D`) and PCF85063 RTC (`0x51`):
+The SEN69C connects via a 6-pin **JST GH (1.25 mm pitch)** plug (`JST GHR-06V-S` / `ACES 51452-006H0H0-001`, `≥ AWG 26`, `≤ 50 cm`) to the **I²C port screw terminal** on the RP2350-Touch-LCD-4.3B (`I2C1` at `100 kHz`, shared with the GT911 touch controller `0x5D` and PCF85063 RTC `0x51`).
 
-| SEN69C Signal | RP2350-Touch-LCD-4.3B | Notes |
-| :--- | :--- | :--- |
-| **VDD** | `3.3V` | Operating range: `3.15 V – 3.45 V` DC |
-| **GND** | `GND` | Common ground |
-| **SDA** | `GPIO 6` | `I2C1 SDA` |
-| **SCL** | `GPIO 7` | `I2C1 SCL` |
+Only pins **1–4** are required — pins **5** (`GND`) and **6** (`VDD`) are internally bridged to pins **2** and **1** inside the SEN69C and can be left unconnected (`NC`):
+
+| SEN69C Pin (6-pin JST GH) | Signal | RP2350-Touch-LCD-4.3B (`I2C` Screw Terminal) | Notes |
+| :---: | :--- | :--- | :--- |
+| **1** | **VDD** | `VOUT` (`3.3V`) | Operating range: `3.15 V – 3.45 V` DC (verify `VOUT` resistor is set to `3.3 V`, **not** `5 V`) |
+| **2** | **GND** | `GND` | Common ground |
+| **3** | **SDA** | `SDA` (`GPIO 6`) | `I2C1 SDA` (address `0x6B`) |
+| **4** | **SCL** | `SCL` (`GPIO 7`) | `I2C1 SCL` (address `0x6B`) |
+| **5** | **GND / NC** | *Unconnected* | Internally bridged to Pin 2 (`GND`) |
+| **6** | **VDD / NC** | *Unconnected* | Internally bridged to Pin 1 (`VDD`) |
 
 > **Warning:** Power the SEN69C from **`3.3 V`**, not `5 V`.
 
