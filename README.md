@@ -63,18 +63,18 @@ A standalone touchscreen indoor air quality monitor built on the **Waveshare RP2
 
 The SEN69C connects via a 6-pin **JST GH (1.25 mm pitch)** plug (`JST GHR-06V-S` / `ACES 51452-006H0H0-001`, `≥ AWG 26`, `≤ 50 cm`) to the **I²C port screw terminal** on the RP2350-Touch-LCD-4.3B (`I2C1` at `100 kHz`, shared with the GT911 touch controller `0x5D` and PCF85063 RTC `0x51`).
 
-Only pins **1–4** are required — pins **5** (`GND`) and **6** (`VDD`) are internally bridged to pins **2** and **1** inside the SEN69C and can be left unconnected (`NC`):
+- **Factory `VOUT` Voltage:** Per the Waveshare schematic, the onboard `VOUT` selection resistor on the `I2C` port is configured to **`3.3 V` by default** from the factory (selectable between `3.3 V` and `5 V` via onboard resistor).
+- **Important:** The SEN69C requires `3.15 V – 3.45 V` DC (`5 V` will damage the sensor). If using a previously modified or second-hand board, verify with a multimeter that `VOUT` outputs `3.3 V` before connecting the sensor.
+- **6-pin to 4-wire Mapping:** Only pins **1–4** are required — pins **5** (`GND`) and **6** (`VDD`) are internally bridged to pins **2** and **1** inside the SEN69C and can be left unconnected (`NC`):
 
 | SEN69C Pin (6-pin JST GH) | Signal | RP2350-Touch-LCD-4.3B (`I2C` Screw Terminal) | Notes |
 | :---: | :--- | :--- | :--- |
-| **1** | **VDD** | `VOUT` (`3.3V`) | Operating range: `3.15 V – 3.45 V` DC (verify `VOUT` resistor is set to `3.3 V`, **not** `5 V`) |
+| **1** | **VDD** | `VOUT` (`3.3V`) | Operating range: `3.15 V – 3.45 V` DC (`3.3 V` default from factory) |
 | **2** | **GND** | `GND` | Common ground |
 | **3** | **SDA** | `SDA` (`GPIO 6`) | `I2C1 SDA` (address `0x6B`) |
 | **4** | **SCL** | `SCL` (`GPIO 7`) | `I2C1 SCL` (address `0x6B`) |
 | **5** | **GND / NC** | *Unconnected* | Internally bridged to Pin 2 (`GND`) |
 | **6** | **VDD / NC** | *Unconnected* | Internally bridged to Pin 1 (`VDD`) |
-
-> **Warning:** Power the SEN69C from **`3.3 V`**, not `5 V`.
 
 | Back Cabling | Assembled Rear View |
 | :---: | :---: |
